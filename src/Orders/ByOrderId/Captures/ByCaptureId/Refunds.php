@@ -19,8 +19,8 @@ final class Refunds extends \AplazameSDK\AplazameAPISDK
     /**
      * Refund a capture
      */
-    public static function post(\AplazameSDK\PathParams\Orders\ByOrderId\Captures\ByCaptureId\Refunds $identifier, \AplazameSDK\DTOs\Amount $payload): \AplazameSDK\DTOs\Capture
+    public static function post(\AplazameSDK\PathParams\Orders\ByOrderId\Captures\ByCaptureId\Refunds $identifier, \AplazameSDK\DTOs\Amount $body): \AplazameSDK\DTOs\Capture
     {
-        return self::client()->resource(\AplazameSDK\Resources\Orders\ByOrderId\Captures\ByCaptureId\Refunds::class)->post($identifier, $payload);
+        return self::client()->resource(\AplazameSDK\Resources\Orders\ByOrderId\Captures\ByCaptureId\Refunds::class)->post($identifier, $body);
     }
 }

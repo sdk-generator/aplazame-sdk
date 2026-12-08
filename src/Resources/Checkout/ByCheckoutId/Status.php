@@ -49,7 +49,7 @@ final class Status extends \AplazameSDK\Client
     public function get(string $checkoutId): \AplazameSDK\DTOs\CheckoutStatus
     {
         /** @var \AplazameSDK\DTOs\CheckoutStatus $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['checkoutId' => $checkoutId]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['checkoutId' => $checkoutId]);
         return $result;
     }
 }

@@ -19,8 +19,8 @@ final class Refund extends \AplazameSDK\AplazameAPISDK
     /**
      * Refund online financing
      */
-    public static function post(string $orderId, \AplazameSDK\DTOs\Amount $payload): \AplazameSDK\DTOs\RemainingAmount
+    public static function post(string $orderId, \AplazameSDK\DTOs\Amount $body): \AplazameSDK\DTOs\RemainingAmount
     {
-        return self::client()->resource(\AplazameSDK\Resources\Orders\ByOrderId\Refund::class)->post($orderId, $payload);
+        return self::client()->resource(\AplazameSDK\Resources\Orders\ByOrderId\Refund::class)->post($orderId, $body);
     }
 }

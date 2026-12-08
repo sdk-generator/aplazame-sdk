@@ -49,7 +49,7 @@ final class Refunds extends \AplazameSDK\Client
     public function get(\AplazameSDK\PathParams\Orders\ByOrderId\Captures\ByCaptureId\Refunds $identifier): \AplazameSDK\DTOs\Capture
     {
         /** @var \AplazameSDK\DTOs\Capture $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier);
         return $result;
     }
 
@@ -99,10 +99,10 @@ final class Refunds extends \AplazameSDK\Client
     /**
      * Refund a capture
      */
-    public function post(\AplazameSDK\PathParams\Orders\ByOrderId\Captures\ByCaptureId\Refunds $identifier, \AplazameSDK\DTOs\Amount $payload): \AplazameSDK\DTOs\Capture
+    public function post(\AplazameSDK\PathParams\Orders\ByOrderId\Captures\ByCaptureId\Refunds $identifier, \AplazameSDK\DTOs\Amount $body): \AplazameSDK\DTOs\Capture
     {
         /** @var \AplazameSDK\DTOs\Capture $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: $identifier);
+        $result = $this->executeInputs(self::operation(self::POST), path: $identifier, body: $body);
         return $result;
     }
 }

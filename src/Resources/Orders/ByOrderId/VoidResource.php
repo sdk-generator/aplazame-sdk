@@ -49,7 +49,7 @@ final class VoidResource extends \AplazameSDK\Client
     public function get(string $orderId): \AplazameSDK\DTOs\VoidList
     {
         /** @var \AplazameSDK\DTOs\VoidList $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['orderId' => $orderId]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['orderId' => $orderId]);
         return $result;
     }
 
@@ -99,10 +99,10 @@ final class VoidResource extends \AplazameSDK\Client
     /**
      * Void part of an order
      */
-    public function post(string $orderId, \AplazameSDK\DTOs\Amount $payload): \AplazameSDK\DTOs\VoidList
+    public function post(string $orderId, \AplazameSDK\DTOs\Amount $body): \AplazameSDK\DTOs\VoidList
     {
         /** @var \AplazameSDK\DTOs\VoidList $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['orderId' => $orderId]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['orderId' => $orderId], body: $body);
         return $result;
     }
 }

@@ -49,7 +49,7 @@ final class Captures extends \AplazameSDK\Client
     public function get(string $orderId): \AplazameSDK\DTOs\CaptureList
     {
         /** @var \AplazameSDK\DTOs\CaptureList $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['orderId' => $orderId]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['orderId' => $orderId]);
         return $result;
     }
 
@@ -99,10 +99,10 @@ final class Captures extends \AplazameSDK\Client
     /**
      * Request a capture (only for the pay-in-15-days product, on a confirmed order)
      */
-    public function post(string $orderId, \AplazameSDK\DTOs\Amount $payload): \AplazameSDK\DTOs\CaptureCreated
+    public function post(string $orderId, \AplazameSDK\DTOs\Amount $body): \AplazameSDK\DTOs\CaptureCreated
     {
         /** @var \AplazameSDK\DTOs\CaptureCreated $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['orderId' => $orderId]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['orderId' => $orderId], body: $body);
         return $result;
     }
 }

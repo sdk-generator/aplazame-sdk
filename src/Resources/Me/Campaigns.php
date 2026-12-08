@@ -46,10 +46,10 @@ final class Campaigns extends \AplazameSDK\Client
     /**
      * List financing campaigns
      */
-    public function get(?\AplazameSDK\GetParams\Me\Campaigns $params = null): \AplazameSDK\DTOs\CampaignList
+    public function get(?\AplazameSDK\Params\Query\Me\Campaigns\Get $query = null): \AplazameSDK\DTOs\CampaignList
     {
         /** @var \AplazameSDK\DTOs\CampaignList $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -102,10 +102,10 @@ final class Campaigns extends \AplazameSDK\Client
     /**
      * Create a financing campaign
      */
-    public function post(\AplazameSDK\DTOs\Campaign\Input $payload): \AplazameSDK\DTOs\Campaign
+    public function post(\AplazameSDK\DTOs\Campaign\Input $body): \AplazameSDK\DTOs\Campaign
     {
         /** @var \AplazameSDK\DTOs\Campaign $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 
@@ -152,7 +152,7 @@ final class Campaigns extends \AplazameSDK\Client
      */
     public function deleteByCampaignId(string $campaignId): void
     {
-        $this->executeArguments(self::operation(self::DELETE_BY_CAMPAIGN_ID), path: ['campaignId' => $campaignId]);
+        $this->executeInputs(self::operation(self::DELETE_BY_CAMPAIGN_ID), path: ['campaignId' => $campaignId]);
         return;
     }
 
@@ -199,7 +199,7 @@ final class Campaigns extends \AplazameSDK\Client
     public function getByCampaignId(string $campaignId): \AplazameSDK\DTOs\Campaign
     {
         /** @var \AplazameSDK\DTOs\Campaign $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_CAMPAIGN_ID), path: ['campaignId' => $campaignId]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_CAMPAIGN_ID), path: ['campaignId' => $campaignId]);
         return $result;
     }
 
@@ -250,9 +250,9 @@ final class Campaigns extends \AplazameSDK\Client
     /**
      * Partially edit a campaign
      */
-    public function patchByCampaignId(string $campaignId, \AplazameSDK\DTOs\Campaign\Patch $payload): void
+    public function patchByCampaignId(string $campaignId, \AplazameSDK\DTOs\Campaign\Patch $body): void
     {
-        $this->executeBody(self::operation(self::PATCH_BY_CAMPAIGN_ID), $payload, path: ['campaignId' => $campaignId]);
+        $this->executeInputs(self::operation(self::PATCH_BY_CAMPAIGN_ID), path: ['campaignId' => $campaignId], body: $body);
         return;
     }
 
@@ -303,9 +303,9 @@ final class Campaigns extends \AplazameSDK\Client
     /**
      * Edit a campaign
      */
-    public function putByCampaignId(string $campaignId, \AplazameSDK\DTOs\Campaign\Input $payload): void
+    public function putByCampaignId(string $campaignId, \AplazameSDK\DTOs\Campaign\Input $body): void
     {
-        $this->executeBody(self::operation(self::PUT_BY_CAMPAIGN_ID), $payload, path: ['campaignId' => $campaignId]);
+        $this->executeInputs(self::operation(self::PUT_BY_CAMPAIGN_ID), path: ['campaignId' => $campaignId], body: $body);
         return;
     }
 }

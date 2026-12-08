@@ -19,8 +19,8 @@ final class Captures extends \AplazameSDK\AplazameAPISDK
     /**
      * Request a capture (only for the pay-in-15-days product, on a confirmed order)
      */
-    public static function post(string $orderId, \AplazameSDK\DTOs\Amount $payload): \AplazameSDK\DTOs\CaptureCreated
+    public static function post(string $orderId, \AplazameSDK\DTOs\Amount $body): \AplazameSDK\DTOs\CaptureCreated
     {
-        return self::client()->resource(\AplazameSDK\Resources\Orders\ByOrderId\Captures::class)->post($orderId, $payload);
+        return self::client()->resource(\AplazameSDK\Resources\Orders\ByOrderId\Captures::class)->post($orderId, $body);
     }
 }

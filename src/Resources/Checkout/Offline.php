@@ -55,10 +55,10 @@ final class Offline extends \AplazameSDK\Client
     /**
      * POS: create a checkout
      */
-    public function post(\AplazameSDK\DTOs\OfflineCheckoutRequest $payload): \AplazameSDK\DTOs\Checkout
+    public function post(\AplazameSDK\DTOs\OfflineCheckoutRequest $body): \AplazameSDK\DTOs\Checkout
     {
         /** @var \AplazameSDK\DTOs\Checkout $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

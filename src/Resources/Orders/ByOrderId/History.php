@@ -53,9 +53,9 @@ final class History extends \AplazameSDK\Client
     /**
      * Send the customer's purchase history
      */
-    public function post(string $orderId, \AplazameSDK\Collections\HistoryBodyCollection $payload): void
+    public function post(string $orderId, \AplazameSDK\Collections\HistoryBodyCollection $body): void
     {
-        $this->executeBody(self::operation(self::POST), $payload, path: ['orderId' => $orderId]);
+        $this->executeInputs(self::operation(self::POST), path: ['orderId' => $orderId], body: $body);
         return;
     }
 }

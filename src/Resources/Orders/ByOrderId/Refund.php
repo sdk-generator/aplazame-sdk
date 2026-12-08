@@ -49,7 +49,7 @@ final class Refund extends \AplazameSDK\Client
     public function get(string $orderId): \AplazameSDK\DTOs\RemainingAmount
     {
         /** @var \AplazameSDK\DTOs\RemainingAmount $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: ['orderId' => $orderId]);
+        $result = $this->executeInputs(self::operation(self::GET), path: ['orderId' => $orderId]);
         return $result;
     }
 
@@ -99,10 +99,10 @@ final class Refund extends \AplazameSDK\Client
     /**
      * Refund online financing
      */
-    public function post(string $orderId, \AplazameSDK\DTOs\Amount $payload): \AplazameSDK\DTOs\RemainingAmount
+    public function post(string $orderId, \AplazameSDK\DTOs\Amount $body): \AplazameSDK\DTOs\RemainingAmount
     {
         /** @var \AplazameSDK\DTOs\RemainingAmount $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload, path: ['orderId' => $orderId]);
+        $result = $this->executeInputs(self::operation(self::POST), path: ['orderId' => $orderId], body: $body);
         return $result;
     }
 }

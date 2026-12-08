@@ -10,18 +10,18 @@ final class Campaigns extends \AplazameSDK\AplazameAPISDK
     /**
      * List financing campaigns
      */
-    public static function get(?\AplazameSDK\GetParams\Me\Campaigns $params = null): \AplazameSDK\DTOs\CampaignList
+    public static function get(?\AplazameSDK\Params\Query\Me\Campaigns\Get $query = null): \AplazameSDK\DTOs\CampaignList
     {
-        return self::client()->resource(\AplazameSDK\Resources\Me\Campaigns::class)->get($params);
+        return self::client()->resource(\AplazameSDK\Resources\Me\Campaigns::class)->get($query);
     }
 
     /** POST /me/campaigns [operationId: createCampaign] */
     /**
      * Create a financing campaign
      */
-    public static function post(\AplazameSDK\DTOs\Campaign\Input $payload): \AplazameSDK\DTOs\Campaign
+    public static function post(\AplazameSDK\DTOs\Campaign\Input $body): \AplazameSDK\DTOs\Campaign
     {
-        return self::client()->resource(\AplazameSDK\Resources\Me\Campaigns::class)->post($payload);
+        return self::client()->resource(\AplazameSDK\Resources\Me\Campaigns::class)->post($body);
     }
 
     /** DELETE /me/campaigns/{campaignId} [operationId: deleteCampaign] */
@@ -46,17 +46,17 @@ final class Campaigns extends \AplazameSDK\AplazameAPISDK
     /**
      * Partially edit a campaign
      */
-    public static function patchByCampaignId(string $campaignId, \AplazameSDK\DTOs\Campaign\Patch $payload): void
+    public static function patchByCampaignId(string $campaignId, \AplazameSDK\DTOs\Campaign\Patch $body): void
     {
-        self::client()->resource(\AplazameSDK\Resources\Me\Campaigns::class)->patchByCampaignId($campaignId, $payload);
+        self::client()->resource(\AplazameSDK\Resources\Me\Campaigns::class)->patchByCampaignId($campaignId, $body);
     }
 
     /** PUT /me/campaigns/{campaignId} [operationId: editCampaign] */
     /**
      * Edit a campaign
      */
-    public static function putByCampaignId(string $campaignId, \AplazameSDK\DTOs\Campaign\Input $payload): void
+    public static function putByCampaignId(string $campaignId, \AplazameSDK\DTOs\Campaign\Input $body): void
     {
-        self::client()->resource(\AplazameSDK\Resources\Me\Campaigns::class)->putByCampaignId($campaignId, $payload);
+        self::client()->resource(\AplazameSDK\Resources\Me\Campaigns::class)->putByCampaignId($campaignId, $body);
     }
 }

@@ -10,9 +10,9 @@ final class Orders extends \AplazameSDK\AplazameAPISDK
     /**
      * List orders (filters go in the query as `property-lookup=value`, e.g. `id-startswith=e791f`)
      */
-    public static function get(?\AplazameSDK\GetParams\Orders $params = null): \AplazameSDK\DTOs\OrderList
+    public static function get(?\AplazameSDK\Params\Query\Orders\Get $query = null): \AplazameSDK\DTOs\OrderList
     {
-        return self::client()->resource(\AplazameSDK\Resources\Orders::class)->get($params);
+        return self::client()->resource(\AplazameSDK\Resources\Orders::class)->get($query);
     }
 
     /** GET /orders/{orderId} [operationId: getOrder] */
@@ -28,17 +28,17 @@ final class Orders extends \AplazameSDK\AplazameAPISDK
     /**
      * Partially edit an order
      */
-    public static function patchByOrderId(string $orderId, \AplazameSDK\DTOs\Order\Patch $payload): void
+    public static function patchByOrderId(string $orderId, \AplazameSDK\DTOs\Order\Patch $body): void
     {
-        self::client()->resource(\AplazameSDK\Resources\Orders::class)->patchByOrderId($orderId, $payload);
+        self::client()->resource(\AplazameSDK\Resources\Orders::class)->patchByOrderId($orderId, $body);
     }
 
     /** PUT /orders/{orderId} [operationId: editOrder] */
     /**
      * Edit an order
      */
-    public static function putByOrderId(string $orderId, \AplazameSDK\DTOs\Order\Edit $payload): void
+    public static function putByOrderId(string $orderId, \AplazameSDK\DTOs\Order\Edit $body): void
     {
-        self::client()->resource(\AplazameSDK\Resources\Orders::class)->putByOrderId($orderId, $payload);
+        self::client()->resource(\AplazameSDK\Resources\Orders::class)->putByOrderId($orderId, $body);
     }
 }

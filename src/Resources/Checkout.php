@@ -66,10 +66,10 @@ final class Checkout extends \AplazameSDK\Client
     /**
      * Create a checkout (installments by default; product.type selects pay_later or pay_in_4)
      */
-    public function post(\AplazameSDK\DTOs\CheckoutRequest $payload): \AplazameSDK\DTOs\Checkout
+    public function post(\AplazameSDK\DTOs\CheckoutRequest $body): \AplazameSDK\DTOs\Checkout
     {
         /** @var \AplazameSDK\DTOs\Checkout $result */
-        $result = $this->executeBody(self::operation(self::POST), $payload);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body);
         return $result;
     }
 }

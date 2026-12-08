@@ -81,7 +81,7 @@ try {
 
 - Aplazame publishes no machine-readable contract: this one was written from its documentation, which leaves the answer of `POST /checkout` open (see NOTICE.md).
 - The notification Aplazame sends to your server is modelled (`Notification`) but answered by your own endpoint.
-- Version `0.1.0` is a first release: the API of the SDK follows the contract, and a regenerated contract can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 - The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
 
 ## Documentation
