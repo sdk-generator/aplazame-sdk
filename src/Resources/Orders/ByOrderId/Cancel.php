@@ -49,7 +49,7 @@ final class Cancel extends \AplazameSDK\Client
      */
     public function post(string $orderId): void
     {
-        $this->executeArguments(self::operation(self::POST), path: ['orderId' => $orderId]);
+        $this->executeInputs(self::operation(self::POST), path: ['orderId' => $orderId]);
         return;
     }
 }

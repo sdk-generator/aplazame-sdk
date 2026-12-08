@@ -10,8 +10,8 @@ final class Checkout extends \AplazameSDK\AplazameAPISDK
     /**
      * Create a checkout (installments by default; product.type selects pay_later or pay_in_4)
      */
-    public static function post(\AplazameSDK\DTOs\CheckoutRequest $payload): \AplazameSDK\DTOs\Checkout
+    public static function post(\AplazameSDK\DTOs\CheckoutRequest $body): \AplazameSDK\DTOs\Checkout
     {
-        return self::client()->resource(\AplazameSDK\Resources\Checkout::class)->post($payload);
+        return self::client()->resource(\AplazameSDK\Resources\Checkout::class)->post($body);
     }
 }

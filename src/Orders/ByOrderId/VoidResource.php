@@ -19,8 +19,8 @@ final class VoidResource extends \AplazameSDK\AplazameAPISDK
     /**
      * Void part of an order
      */
-    public static function post(string $orderId, \AplazameSDK\DTOs\Amount $payload): \AplazameSDK\DTOs\VoidList
+    public static function post(string $orderId, \AplazameSDK\DTOs\Amount $body): \AplazameSDK\DTOs\VoidList
     {
-        return self::client()->resource(\AplazameSDK\Resources\Orders\ByOrderId\VoidResource::class)->post($orderId, $payload);
+        return self::client()->resource(\AplazameSDK\Resources\Orders\ByOrderId\VoidResource::class)->post($orderId, $body);
     }
 }

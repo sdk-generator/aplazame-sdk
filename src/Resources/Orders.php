@@ -46,10 +46,10 @@ final class Orders extends \AplazameSDK\Client
     /**
      * List orders (filters go in the query as `property-lookup=value`, e.g. `id-startswith=e791f`)
      */
-    public function get(?\AplazameSDK\GetParams\Orders $params = null): \AplazameSDK\DTOs\OrderList
+    public function get(?\AplazameSDK\Params\Query\Orders\Get $query = null): \AplazameSDK\DTOs\OrderList
     {
         /** @var \AplazameSDK\DTOs\OrderList $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -96,7 +96,7 @@ final class Orders extends \AplazameSDK\Client
     public function getByOrderId(string $orderId): \AplazameSDK\Responses\Orders\ByOrderId\ByOrderIdMapResponse
     {
         /** @var \AplazameSDK\Responses\Orders\ByOrderId\ByOrderIdMapResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_ORDER_ID), path: ['orderId' => $orderId]);
+        $result = $this->executeInputs(self::operation(self::GET_BY_ORDER_ID), path: ['orderId' => $orderId]);
         return $result;
     }
 
@@ -147,9 +147,9 @@ final class Orders extends \AplazameSDK\Client
     /**
      * Partially edit an order
      */
-    public function patchByOrderId(string $orderId, \AplazameSDK\DTOs\Order\Patch $payload): void
+    public function patchByOrderId(string $orderId, \AplazameSDK\DTOs\Order\Patch $body): void
     {
-        $this->executeBody(self::operation(self::PATCH_BY_ORDER_ID), $payload, path: ['orderId' => $orderId]);
+        $this->executeInputs(self::operation(self::PATCH_BY_ORDER_ID), path: ['orderId' => $orderId], body: $body);
         return;
     }
 
@@ -200,9 +200,9 @@ final class Orders extends \AplazameSDK\Client
     /**
      * Edit an order
      */
-    public function putByOrderId(string $orderId, \AplazameSDK\DTOs\Order\Edit $payload): void
+    public function putByOrderId(string $orderId, \AplazameSDK\DTOs\Order\Edit $body): void
     {
-        $this->executeBody(self::operation(self::PUT_BY_ORDER_ID), $payload, path: ['orderId' => $orderId]);
+        $this->executeInputs(self::operation(self::PUT_BY_ORDER_ID), path: ['orderId' => $orderId], body: $body);
         return;
     }
 }
