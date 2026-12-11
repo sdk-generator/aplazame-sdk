@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
-namespace AplazameSDK\Enums\Product;
+namespace AplazameSDK\Enums\Type;
 
-enum TypeEnum: string
+/**
+ * Used by:
+ * - Product.Type
+ */
+enum ProductEnum: string
 {
     case PayIn4 = 'pay_in_4';
     case PayLater = 'pay_later';

@@ -14,12 +14,6 @@ final class Campaigns extends \AplazameSDK\Client
                 'privateKey' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\AplazameSDK\\DTOs\\Error',
-            401 => null,
-            403 => null,
-            404 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\AplazameSDK\\DTOs\\Error',
@@ -63,12 +57,6 @@ final class Campaigns extends \AplazameSDK\Client
         ],
         'success' => [
             201,
-        ],
-        'errors' => [
-            400 => '\\AplazameSDK\\DTOs\\Error',
-            401 => null,
-            403 => null,
-            404 => null,
         ],
         'errorResponses' => [
             400 => [
@@ -120,12 +108,6 @@ final class Campaigns extends \AplazameSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            400 => '\\AplazameSDK\\DTOs\\Error',
-            401 => null,
-            403 => null,
-            404 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\AplazameSDK\\DTOs\\Error',
@@ -163,12 +145,6 @@ final class Campaigns extends \AplazameSDK\Client
             [
                 'privateKey' => [],
             ],
-        ],
-        'errors' => [
-            400 => '\\AplazameSDK\\DTOs\\Error',
-            401 => null,
-            403 => null,
-            404 => null,
         ],
         'errorResponses' => [
             400 => [
@@ -213,12 +189,6 @@ final class Campaigns extends \AplazameSDK\Client
         ],
         'success' => [
             204,
-        ],
-        'errors' => [
-            400 => '\\AplazameSDK\\DTOs\\Error',
-            401 => null,
-            403 => null,
-            404 => null,
         ],
         'errorResponses' => [
             400 => [
@@ -266,12 +236,6 @@ final class Campaigns extends \AplazameSDK\Client
         ],
         'success' => [
             204,
-        ],
-        'errors' => [
-            400 => '\\AplazameSDK\\DTOs\\Error',
-            401 => null,
-            403 => null,
-            404 => null,
         ],
         'errorResponses' => [
             400 => [

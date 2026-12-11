@@ -14,12 +14,6 @@ final class Status extends \AplazameSDK\Client
                 'privateKey' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\AplazameSDK\\DTOs\\Error',
-            401 => null,
-            403 => null,
-            404 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\AplazameSDK\\DTOs\\Error',

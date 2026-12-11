@@ -18,12 +18,6 @@ final class Checkout extends \AplazameSDK\Client
             200,
             201,
         ],
-        'errors' => [
-            400 => '\\AplazameSDK\\DTOs\\Error',
-            401 => null,
-            403 => null,
-            404 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\AplazameSDK\\DTOs\\Error',

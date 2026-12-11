@@ -2,8 +2,12 @@
 
 declare(strict_types=1);
 
-namespace AplazameSDK\Enums\Shipping;
+namespace AplazameSDK\Enums;
 
+/**
+ * Used by:
+ * - Shipping.Method
+ */
 enum MethodEnum: string
 {
     case PickupPoint = 'pickup_point';

@@ -8,7 +8,7 @@ final class OrderList extends \SDKGenerator\Runtime\DTO
 {
     public \AplazameSDK\DTOs\Cursor $cursor;
     public \AplazameSDK\DTOs\Paging $paging;
-    public \AplazameSDK\Collections\OrderList\ResultsCollection $results;
+    public \AplazameSDK\Collections\ResultsArray $results;
 
     protected function assignMember(string $name, mixed $value): void
     {

@@ -17,12 +17,6 @@ final class Offline extends \AplazameSDK\Client
         'success' => [
             201,
         ],
-        'errors' => [
-            400 => '\\AplazameSDK\\DTOs\\Error',
-            401 => null,
-            403 => null,
-            404 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\AplazameSDK\\DTOs\\Error',

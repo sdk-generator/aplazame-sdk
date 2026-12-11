@@ -10,7 +10,7 @@ final class History extends \AplazameSDK\AplazameAPISDK
     /**
      * Send the customer's purchase history
      */
-    public static function post(string $orderId, \AplazameSDK\Collections\HistoryBodyCollection $body): void
+    public static function post(string $orderId, \AplazameSDK\Collections\HistoryItemArray $body): void
     {
         self::client()->resource(\AplazameSDK\Resources\Orders\ByOrderId\History::class)->post($orderId, $body);
     }

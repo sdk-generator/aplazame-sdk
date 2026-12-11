@@ -13,6 +13,7 @@ final class ErrorDTO extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
+            'fields' => $value instanceof \stdClass ? $this->fields = new \AplazameSDK\DTOs\Error\Error\FieldsMap($value) : parent::assignMember($name, $value),
             'message' => is_string($value) ? $this->message = $value : parent::assignMember($name, $value),
             'type' => is_string($value) ? $this->type = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
