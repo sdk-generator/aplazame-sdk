@@ -26,7 +26,7 @@ final class Shipping extends \SDKGenerator\Runtime\DTO
     public int $discount_rate;
     public string $first_name;
     public string $last_name;
-    public \AplazameSDK\Enums\Shipping\MethodEnum $method;
+    public \AplazameSDK\Enums\MethodEnum $method;
     public string $name;
     public string $phone;
     public string $postcode;
@@ -49,7 +49,7 @@ final class Shipping extends \SDKGenerator\Runtime\DTO
             'discount_rate' => is_int($value) ? $this->discount_rate = $value : parent::assignMember($name, $value),
             'first_name' => is_string($value) ? $this->first_name = $value : parent::assignMember($name, $value),
             'last_name' => is_string($value) ? $this->last_name = $value : parent::assignMember($name, $value),
-            'method' => is_string($value) ? $this->method = \AplazameSDK\Enums\Shipping\MethodEnum::from($value) : parent::assignMember($name, $value),
+            'method' => is_string($value) ? $this->method = \AplazameSDK\Enums\MethodEnum::from($value) : parent::assignMember($name, $value),
             'name' => is_string($value) ? $this->name = $value : parent::assignMember($name, $value),
             'phone' => is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
             'postcode' => is_string($value) ? $this->postcode = $value : parent::assignMember($name, $value),

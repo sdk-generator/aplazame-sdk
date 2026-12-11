@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
-namespace AplazameSDK\Enums\HistoryItem;
+namespace AplazameSDK\Enums\Status;
 
-enum StatusEnum: string
+/**
+ * Used by:
+ * - HistoryItem.Status
+ */
+enum HistoryEnum: string
 {
     case Cancelled = 'cancelled';
     case Complete = 'complete';

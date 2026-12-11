@@ -13,7 +13,7 @@ final class Order extends \SDKGenerator\Runtime\DTO
         'total_amount',
     ];
 
-    public \AplazameSDK\Collections\Order\ArticlesCollection $articles;
+    public \AplazameSDK\Collections\ArticleArray $articles;
     public int $cart_discount;
     public int $cart_discount_rate;
     /**
@@ -33,7 +33,7 @@ final class Order extends \SDKGenerator\Runtime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'articles' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->articles = new \AplazameSDK\Collections\Order\ArticlesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \AplazameSDK\DTOs\Article::class)) : parent::assignMember($name, $value),
+            'articles' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->articles = new \AplazameSDK\Collections\ArticleArray(\SDKGenerator\Runtime\Hydrator::models($value, \AplazameSDK\DTOs\Article::class)) : parent::assignMember($name, $value),
             'cart_discount' => is_int($value) ? $this->cart_discount = $value : parent::assignMember($name, $value),
             'cart_discount_rate' => is_int($value) ? $this->cart_discount_rate = $value : parent::assignMember($name, $value),
             'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),

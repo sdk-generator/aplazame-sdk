@@ -14,12 +14,6 @@ final class Orders extends \AplazameSDK\Client
                 'privateKey' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\AplazameSDK\\DTOs\\Error',
-            401 => null,
-            403 => null,
-            404 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\AplazameSDK\\DTOs\\Error',
@@ -61,12 +55,6 @@ final class Orders extends \AplazameSDK\Client
                 'privateKey' => [],
             ],
         ],
-        'errors' => [
-            400 => '\\AplazameSDK\\DTOs\\Error',
-            401 => null,
-            403 => null,
-            404 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\AplazameSDK\\DTOs\\Error',
@@ -86,16 +74,16 @@ final class Orders extends \AplazameSDK\Client
                 'schemaNullable' => false,
             ],
         ],
-        'responseType' => '\\AplazameSDK\\Responses\\Orders\\ByOrderId\\ByOrderIdMapResponse',
+        'responseType' => '\\stdClass',
         'responseMediaType' => 'application/vnd.aplazame.v1+json',
     ];
 
     /**
      * Order details
      */
-    public function getByOrderId(string $orderId): \AplazameSDK\Responses\Orders\ByOrderId\ByOrderIdMapResponse
+    public function getByOrderId(string $orderId): \stdClass
     {
-        /** @var \AplazameSDK\Responses\Orders\ByOrderId\ByOrderIdMapResponse $result */
+        /** @var \stdClass $result */
         $result = $this->executeInputs(self::operation(self::GET_BY_ORDER_ID), path: ['orderId' => $orderId]);
         return $result;
     }
@@ -110,12 +98,6 @@ final class Orders extends \AplazameSDK\Client
         ],
         'success' => [
             204,
-        ],
-        'errors' => [
-            400 => '\\AplazameSDK\\DTOs\\Error',
-            401 => null,
-            403 => null,
-            404 => null,
         ],
         'errorResponses' => [
             400 => [
@@ -163,12 +145,6 @@ final class Orders extends \AplazameSDK\Client
         ],
         'success' => [
             204,
-        ],
-        'errors' => [
-            400 => '\\AplazameSDK\\DTOs\\Error',
-            401 => null,
-            403 => null,
-            404 => null,
         ],
         'errorResponses' => [
             400 => [

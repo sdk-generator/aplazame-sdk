@@ -19,7 +19,7 @@ final class Orders extends \AplazameSDK\AplazameAPISDK
     /**
      * Order details
      */
-    public static function getByOrderId(string $orderId): \AplazameSDK\Responses\Orders\ByOrderId\ByOrderIdMapResponse
+    public static function getByOrderId(string $orderId): \stdClass
     {
         return self::client()->resource(\AplazameSDK\Resources\Orders::class)->getByOrderId($orderId);
     }

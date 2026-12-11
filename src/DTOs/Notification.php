@@ -33,7 +33,7 @@ final class Notification extends \SDKGenerator\Runtime\DTO
     public string $mid;
     public bool $rejected;
     public bool $sandbox;
-    public \AplazameSDK\Enums\Notification\StatusEnum $status;
+    public \AplazameSDK\Enums\Status\CheckoutStatusEnum $status;
     public string $status_reason;
     public int $tax_rate;
     public int $total_amount;
@@ -57,7 +57,7 @@ final class Notification extends \SDKGenerator\Runtime\DTO
             'mid' => is_string($value) ? $this->mid = $value : parent::assignMember($name, $value),
             'rejected' => is_bool($value) ? $this->rejected = $value : parent::assignMember($name, $value),
             'sandbox' => is_bool($value) ? $this->sandbox = $value : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \AplazameSDK\Enums\Notification\StatusEnum::from($value) : parent::assignMember($name, $value),
+            'status' => is_string($value) ? $this->status = \AplazameSDK\Enums\Status\CheckoutStatusEnum::from($value) : parent::assignMember($name, $value),
             'status_reason' => is_string($value) ? $this->status_reason = $value : parent::assignMember($name, $value),
             'tax_rate' => is_int($value) ? $this->tax_rate = $value : parent::assignMember($name, $value),
             'total_amount' => is_int($value) ? $this->total_amount = $value : parent::assignMember($name, $value),

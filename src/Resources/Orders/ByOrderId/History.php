@@ -17,12 +17,6 @@ final class History extends \AplazameSDK\Client
         'success' => [
             204,
         ],
-        'errors' => [
-            400 => '\\AplazameSDK\\DTOs\\Error',
-            401 => null,
-            403 => null,
-            404 => null,
-        ],
         'errorResponses' => [
             400 => [
                 'type' => '\\AplazameSDK\\DTOs\\Error',
@@ -43,7 +37,7 @@ final class History extends \AplazameSDK\Client
             ],
         ],
         'requestBody' => [
-            'type' => '\\AplazameSDK\\Collections\\HistoryBodyCollection',
+            'type' => '\\AplazameSDK\\Collections\\HistoryItemArray',
             'nullable' => false,
             'required' => true,
             'rules' => [],
@@ -53,7 +47,7 @@ final class History extends \AplazameSDK\Client
     /**
      * Send the customer's purchase history
      */
-    public function post(string $orderId, \AplazameSDK\Collections\HistoryBodyCollection $body): void
+    public function post(string $orderId, \AplazameSDK\Collections\HistoryItemArray $body): void
     {
         $this->executeInputs(self::operation(self::POST), path: ['orderId' => $orderId], body: $body);
         return;

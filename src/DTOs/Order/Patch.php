@@ -9,5 +9,5 @@ final class Patch extends \SDKGenerator\Runtime\DTO
     /**
      * Partial order: any of the fields of an order
      */
-    public \AplazameSDK\DTOs\Order\Patch\OrderMap $order;
+    public \stdClass $order;
 }
