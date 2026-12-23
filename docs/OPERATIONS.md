@@ -1,5 +1,13 @@
 # Aplazame SDK for PHP: operations
 
+## Enum imports
+
+For the Runtime 4 preview, import the enum declared on the field. Inline enum names include their parent. For example, [`ProductType`](../src/Enums/ProductType.php) is imported as follows.
+
+```php
+use \AplazameSDK\Enums\ProductType;
+```
+
 ## DTO imports
 
 In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Address`](../src/DTOs/Customer/Address.php) in this SDK.

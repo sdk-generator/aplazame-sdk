@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace AplazameSDK\DTOs;
 
 use \AplazameSDK\DTOs\Customer\Address;
-use \AplazameSDK\Enums\{Gender, Type};
+use \AplazameSDK\Enums\{CustomerGender, CustomerType};
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -21,7 +21,7 @@ final class Customer extends DTO
 
     public string $first_name;
 
-    public Gender $gender;
+    public CustomerGender $gender;
 
     public string $id;
 
@@ -33,5 +33,5 @@ final class Customer extends DTO
 
     public string $phone;
 
-    public Type $type;
+    public CustomerType $type;
 }

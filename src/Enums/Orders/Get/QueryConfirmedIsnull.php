@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace AplazameSDK\Enums;
+namespace AplazameSDK\Enums\Orders\Get;
 
-enum ConfirmedIsnull: string
+enum QueryConfirmedIsnull: string
 {
     case No = 'no';
     case Yes = 'yes';

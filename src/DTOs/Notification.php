@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace AplazameSDK\DTOs;
 
-use \AplazameSDK\Enums\Status;
+use \AplazameSDK\Enums\NotificationStatus;
 use \SDKRuntime\Models\DTO;
 
 final class Notification extends DTO
@@ -32,7 +32,7 @@ final class Notification extends DTO
 
     public bool $sandbox;
 
-    public Status $status;
+    public NotificationStatus $status;
 
     public string $status_reason;
 

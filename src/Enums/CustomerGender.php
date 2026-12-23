@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace AplazameSDK\Enums;
 
-enum Gender: int
+enum CustomerGender: int
 {
     case N0 = 0;
     case N1 = 1;

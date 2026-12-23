@@ -13,6 +13,8 @@ Create installment, pay-in-4 and pay-in-15-days checkouts, and manage orders end
 
 ## Runtime 4 preview
 
+See the [enum imports](docs/OPERATIONS.md#enum-imports) when upgrading from a previous preview.
+
 Import [`Address`](docs/OPERATIONS.md#dto-imports) from `AplazameSDK\DTOs\Customer`. The following sections describe the published Runtime 3 package.
 
 ## Why this SDK

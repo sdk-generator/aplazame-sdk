@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace AplazameSDK\Enums;
 
-enum Type: string
+enum CustomerType: string
 {
     case E = 'e';
     case G = 'g';

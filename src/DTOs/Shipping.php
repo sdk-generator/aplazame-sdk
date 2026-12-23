@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace AplazameSDK\DTOs;
 
-use \AplazameSDK\Enums\Method;
+use \AplazameSDK\Enums\ShippingMethod;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
@@ -29,7 +29,7 @@ final class Shipping extends DTO
     #[Required]
     public string $last_name;
 
-    public Method $method;
+    public ShippingMethod $method;
 
     #[Required]
     public string $name;

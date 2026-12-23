@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace AplazameSDK\Query;
 
-use \AplazameSDK\Enums\ConfirmedIsnull;
+use \AplazameSDK\Enums\Orders\Get\QueryConfirmedIsnull;
 use \SDKRuntime\Attributes\Wire;
 use \SDKRuntime\Request\QueryParams;
 
 final class ListOrdersQuery extends QueryParams
 {
     #[Wire('confirmed-isnull')]
-    public ConfirmedIsnull $confirmedIsnull;
+    public QueryConfirmedIsnull $confirmedIsnull;
 
     #[Wire('created-gte')]
     public string $createdGte;
