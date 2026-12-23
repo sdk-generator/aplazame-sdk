@@ -1,0 +1,10 @@
+<?php
+declare(strict_types=1);
+
+namespace AplazameSDK\Enums;
+
+enum Status2: string
+{
+    case Ko = 'ko';
+    case Ok = 'ok';
+}

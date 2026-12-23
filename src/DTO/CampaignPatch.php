@@ -1,0 +1,22 @@
+<?php
+declare(strict_types=1);
+
+namespace AplazameSDK\DTO;
+
+use \AplazameSDK\Collections\Integers;
+use \SDKRuntime\Models\DTO;
+
+final class CampaignPatch extends DTO
+{
+    public string $end_date;
+
+    public int $interest;
+
+    public string $name;
+
+    public Integers $num_instalments;
+
+    public bool $partial;
+
+    public string $start_date;
+}
