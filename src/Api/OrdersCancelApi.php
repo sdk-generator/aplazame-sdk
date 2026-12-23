@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace AplazameSDK\Api;
 
 use \AplazameSDK\AplazameSDK;
-use \AplazameSDK\DTO\Error;
+use \AplazameSDK\DTOs\Error;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;

@@ -5,7 +5,7 @@ namespace AplazameSDK\Api;
 
 use \UnexpectedValueException;
 use \AplazameSDK\AplazameSDK;
-use \AplazameSDK\DTO\{Amount, Capture, Error};
+use \AplazameSDK\DTOs\{Amount, Capture, Error};
 use \AplazameSDK\Path\CaptureIdOrderIdPath;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

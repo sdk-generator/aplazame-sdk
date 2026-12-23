@@ -11,6 +11,10 @@ Create installment, pay-in-4 and pay-in-15-days checkouts, and manage orders end
 
 > Unofficial. Not affiliated with, endorsed by or supported by Aplazame. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+Import [`Address`](docs/OPERATIONS.md#dto-imports) from `AplazameSDK\DTOs\Customer`. The following sections describe the published Runtime 3 package.
+
 ## Why this SDK
 
 - 23 operations from the public documentation: checkout, POS checkout, orders, campaigns.

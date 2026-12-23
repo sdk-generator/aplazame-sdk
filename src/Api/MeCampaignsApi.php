@@ -5,7 +5,7 @@ namespace AplazameSDK\Api;
 
 use \UnexpectedValueException;
 use \AplazameSDK\AplazameSDK;
-use \AplazameSDK\DTO\{Campaign, CampaignInput, CampaignList, CampaignPatch, Error};
+use \AplazameSDK\DTOs\{Campaign, CampaignInput, CampaignList, CampaignPatch, Error};
 use \AplazameSDK\Query\ListCampaignsQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

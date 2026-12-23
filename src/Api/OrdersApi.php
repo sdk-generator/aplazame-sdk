@@ -6,7 +6,7 @@ namespace AplazameSDK\Api;
 use \UnexpectedValueException;
 use \AplazameSDK\AplazameSDK;
 use \AplazameSDK\Collections\ValueMap;
-use \AplazameSDK\DTO\{Error, OrderEdit, OrderList, OrderPatch};
+use \AplazameSDK\DTOs\{Error, OrderEdit, OrderList, OrderPatch};
 use \AplazameSDK\Query\ListOrdersQuery;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;

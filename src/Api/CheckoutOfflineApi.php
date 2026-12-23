@@ -5,7 +5,7 @@ namespace AplazameSDK\Api;
 
 use \UnexpectedValueException;
 use \AplazameSDK\AplazameSDK;
-use \AplazameSDK\DTO\{Checkout, Error, OfflineCheckoutRequest};
+use \AplazameSDK\DTOs\{Checkout, Error, OfflineCheckoutRequest};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 

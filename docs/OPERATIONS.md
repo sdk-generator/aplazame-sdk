@@ -1,5 +1,15 @@
 # Aplazame SDK for PHP: operations
 
+## DTO imports
+
+In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Address`](../src/DTOs/Customer/Address.php) in this SDK.
+
+```php
+use \AplazameSDK\DTOs\Customer\Address;
+```
+
+## Runtime 3 operation index
+
 23 operations. Each is a static method of a facade class (`AplazameSDK\...`); configure the SDK once with `AplazameAPISDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(ResourceClass::class)`.
 
 | Operation | HTTP | Path | Call |

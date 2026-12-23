@@ -5,7 +5,7 @@ namespace AplazameSDK\Api;
 
 use \AplazameSDK\AplazameSDK;
 use \AplazameSDK\Collections\SendOrderHistoryBody;
-use \AplazameSDK\DTO\Error;
+use \AplazameSDK\DTOs\Error;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
