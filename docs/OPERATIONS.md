@@ -1,8 +1,10 @@
 # Aplazame SDK for PHP: operations
 
+[All 23 operations](#operation-index) are available under `AplazameSDK\Api`. Each link opens the generated method, including the argument types and return type. See the [quick start](../README.md#quick-start) to configure a connector.
+
 ## Enum imports
 
-For the Runtime 4 preview, import the enum declared on the field. Identical choices for the same field can share a type across parents. For example, [`ProductType`](../src/Enums/ProductType.php) is imported as follows.
+Import the enum declared on the field. Related operations can share a type when they use the same schema. For example, [`ProductType`](../src/Enums/ProductType.php) is imported as follows.
 
 ```php
 use \AplazameSDK\Enums\ProductType;
@@ -10,38 +12,36 @@ use \AplazameSDK\Enums\ProductType;
 
 ## DTO imports
 
-In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Address`](../src/DTOs/Customer/Address.php) in this SDK.
+Named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Address`](../src/DTOs/Customer/Address.php) in this SDK.
 
 ```php
 use \AplazameSDK\DTOs\Customer\Address;
 ```
 
-## Runtime 3 operation index
+## Operation index
 
-23 operations. Each is a static method of a facade class (`AplazameSDK\...`); configure the SDK once with `AplazameAPISDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(ResourceClass::class)`.
-
-| Operation | HTTP | Path | Call |
+| Operation | HTTP | Path | Method under `AplazameSDK\Api` |
 | --- | --- | --- | --- |
-| Create a checkout (installments by default; product.type selects pay_later or pay_in_4) | POST | `/checkout` | `Checkout::post()` |
-| POS: create a checkout | POST | `/checkout/offline` | `Checkout\Offline::post()` |
-| POS: checkout status | GET | `/checkout/{checkoutId}/status` | `Checkout\ByCheckoutId\Status::get()` |
-| List financing campaigns | GET | `/me/campaigns` | `Me\Campaigns::get()` |
-| Create a financing campaign | POST | `/me/campaigns` | `Me\Campaigns::post()` |
-| Delete a campaign | DELETE | `/me/campaigns/{campaignId}` | `Me\Campaigns::deleteByCampaignId()` |
-| Campaign details | GET | `/me/campaigns/{campaignId}` | `Me\Campaigns::getByCampaignId()` |
-| Partially edit a campaign | PATCH | `/me/campaigns/{campaignId}` | `Me\Campaigns::patchByCampaignId()` |
-| Edit a campaign | PUT | `/me/campaigns/{campaignId}` | `Me\Campaigns::putByCampaignId()` |
-| List orders (filters go in the query as `property-lookup=value`, e.g. `id-startswith=e791f | GET | `/orders` | `Orders::get()` |
-| Order details | GET | `/orders/{orderId}` | `Orders::getByOrderId()` |
-| Partially edit an order | PATCH | `/orders/{orderId}` | `Orders::patchByOrderId()` |
-| Edit an order | PUT | `/orders/{orderId}` | `Orders::putByOrderId()` |
-| Cancel a confirmed order | POST | `/orders/{orderId}/cancel` | `Orders\ByOrderId\Cancel::post()` |
-| Captures of an order | GET | `/orders/{orderId}/captures` | `Orders\ByOrderId\Captures::get()` |
-| Request a capture (only for the pay-in-15-days product, on a confirmed order) | POST | `/orders/{orderId}/captures` | `Orders\ByOrderId\Captures::post()` |
-| Refunds of a capture | GET | `/orders/{orderId}/captures/{captureId}/refunds` | `Orders\ByOrderId\Captures\ByCaptureId\Refunds::get()` |
-| Refund a capture | POST | `/orders/{orderId}/captures/{captureId}/refunds` | `Orders\ByOrderId\Captures\ByCaptureId\Refunds::post()` |
-| Send the customer's purchase history | POST | `/orders/{orderId}/history` | `Orders\ByOrderId\History::post()` |
-| Remaining amount that can be refunded | GET | `/orders/{orderId}/refund` | `Orders\ByOrderId\Refund::get()` |
-| Refund online financing | POST | `/orders/{orderId}/refund` | `Orders\ByOrderId\Refund::post()` |
-| Voids of an order | GET | `/orders/{orderId}/void` | `Orders\ByOrderId\VoidResource::get()` |
-| Void part of an order | POST | `/orders/{orderId}/void` | `Orders\ByOrderId\VoidResource::post()` |
+| Create a checkout (installments by default; product.type selects pay_later or pay_in_4) | POST | `/checkout` | [`CheckoutApi::post()`](../src/Api/CheckoutApi.php#L14) |
+| POS: create a checkout | POST | `/checkout/offline` | [`Checkout\OfflineApi::post()`](../src/Api/Checkout/OfflineApi.php#L14) |
+| POS: checkout status | GET | `/checkout/{checkoutId}/status` | [`Checkout\ByCheckoutId\StatusApi::getByCheckoutId()`](../src/Api/Checkout/ByCheckoutId/StatusApi.php#L15) |
+| List financing campaigns | GET | `/me/campaigns` | [`Me\CampaignsApi::get()`](../src/Api/Me/CampaignsApi.php#L16) |
+| Create a financing campaign | POST | `/me/campaigns` | [`Me\CampaignsApi::post()`](../src/Api/Me/CampaignsApi.php#L36) |
+| Delete a campaign | DELETE | `/me/campaigns/{campaignId}` | [`Me\CampaignsApi::deleteByCampaignId()`](../src/Api/Me/CampaignsApi.php#L57) |
+| Campaign details | GET | `/me/campaigns/{campaignId}` | [`Me\CampaignsApi::getByCampaignId()`](../src/Api/Me/CampaignsApi.php#L75) |
+| Partially edit a campaign | PATCH | `/me/campaigns/{campaignId}` | [`Me\CampaignsApi::patchByCampaignId()`](../src/Api/Me/CampaignsApi.php#L95) |
+| Edit a campaign | PUT | `/me/campaigns/{campaignId}` | [`Me\CampaignsApi::putByCampaignId()`](../src/Api/Me/CampaignsApi.php#L116) |
+| List orders (filters go in the query as `property-lookup=value`, e.g. `id-startswith=e791f | GET | `/orders` | [`OrdersApi::get()`](../src/Api/OrdersApi.php#L17) |
+| Order details | GET | `/orders/{orderId}` | [`OrdersApi::getByOrderId()`](../src/Api/OrdersApi.php#L37) |
+| Partially edit an order | PATCH | `/orders/{orderId}` | [`OrdersApi::patchByOrderId()`](../src/Api/OrdersApi.php#L57) |
+| Edit an order | PUT | `/orders/{orderId}` | [`OrdersApi::putByOrderId()`](../src/Api/OrdersApi.php#L78) |
+| Cancel a confirmed order | POST | `/orders/{orderId}/cancel` | [`Orders\ByOrderId\CancelApi::postByOrderId()`](../src/Api/Orders/ByOrderId/CancelApi.php#L14) |
+| Captures of an order | GET | `/orders/{orderId}/captures` | [`Orders\ByOrderId\CapturesApi::getByOrderId()`](../src/Api/Orders/ByOrderId/CapturesApi.php#L15) |
+| Request a capture (only for the pay-in-15-days product, on a confirmed order) | POST | `/orders/{orderId}/captures` | [`Orders\ByOrderId\CapturesApi::postByOrderId()`](../src/Api/Orders/ByOrderId/CapturesApi.php#L35) |
+| Refunds of a capture | GET | `/orders/{orderId}/captures/{captureId}/refunds` | [`Orders\ByOrderId\Captures\ByCaptureId\RefundsApi::getByOrderIdAndCaptureId()`](../src/Api/Orders/ByOrderId/Captures/ByCaptureId/RefundsApi.php#L15) |
+| Refund a capture | POST | `/orders/{orderId}/captures/{captureId}/refunds` | [`Orders\ByOrderId\Captures\ByCaptureId\RefundsApi::postByOrderIdAndCaptureId()`](../src/Api/Orders/ByOrderId/Captures/ByCaptureId/RefundsApi.php#L35) |
+| Send the customer's purchase history | POST | `/orders/{orderId}/history` | [`Orders\ByOrderId\HistoryApi::postByOrderId()`](../src/Api/Orders/ByOrderId/HistoryApi.php#L15) |
+| Remaining amount that can be refunded | GET | `/orders/{orderId}/refund` | [`Orders\ByOrderId\RefundApi::getByOrderId()`](../src/Api/Orders/ByOrderId/RefundApi.php#L15) |
+| Refund online financing | POST | `/orders/{orderId}/refund` | [`Orders\ByOrderId\RefundApi::postByOrderId()`](../src/Api/Orders/ByOrderId/RefundApi.php#L35) |
+| Voids of an order | GET | `/orders/{orderId}/void` | [`Orders\ByOrderId\VoidModelApi::getByOrderId()`](../src/Api/Orders/ByOrderId/VoidModelApi.php#L15) |
+| Void part of an order | POST | `/orders/{orderId}/void` | [`Orders\ByOrderId\VoidModelApi::postByOrderId()`](../src/Api/Orders/ByOrderId/VoidModelApi.php#L35) |
