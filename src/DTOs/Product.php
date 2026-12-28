@@ -1,18 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace AplazameSDK\DTOs;
 
-final class Product extends \SDKGenerator\Runtime\DTO
-{
-    public \AplazameSDK\Enums\Type\ProductEnum $type;
+use \AplazameSDK\Enums\ProductType;
+use \SDKRuntime\Models\DTO;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'type' => is_string($value) ? $this->type = \AplazameSDK\Enums\Type\ProductEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+final class Product extends DTO
+{
+    public ProductType $type;
 }

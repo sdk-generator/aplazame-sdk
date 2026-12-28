@@ -4,15 +4,16 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use AplazameSDK\Configuration;
-use AplazameSDK\AplazameAPISDK;
-use AplazameSDK\Orders;
-use SDKGenerator\Runtime\Security\SecurityCredentials;
+use \AplazameSDK\Api\OrdersApi;
+use \SDKClient\Authentication\{Bearer, Security};
+use \SDKRuntime\Connector;
 
-$configuration = new Configuration();
-$configuration->securityCredentials = new SecurityCredentials(['privateKey' => getenv('APLAZAME_PRIVATE_KEY') ?: '']);
-AplazameAPISDK::configure($configuration);
+$key = getenv('APLAZAME_PRIVATE_KEY') ?: throw new RuntimeException('Set APLAZAME_PRIVATE_KEY.');
+$connector = new Connector(
+    OrdersApi::SERVERS[0]['url'],
+    http_errors: true,
+    security: new Security(['privateKey' => new Bearer($key)]),
+);
 
-$orders = Orders::get();
-
-echo json_encode($orders), "\n";
+$orders = OrdersApi::get(connector: $connector);
+echo count($orders->results), " orders on this page\n";

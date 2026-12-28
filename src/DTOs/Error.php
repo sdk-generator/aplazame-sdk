@@ -1,10 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace AplazameSDK\DTOs;
 
-final class Error extends \SDKGenerator\Runtime\DTO
+use \AplazameSDK\DTOs\Error\Error as ErrorError;
+use \SDKRuntime\Models\DTO;
+
+final class Error extends DTO
 {
-    public \AplazameSDK\DTOs\Error\ErrorDTO $error;
+    public ErrorError $error;
 }

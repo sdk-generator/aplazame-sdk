@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace AplazameSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\AplazameSDK\DTOs\HistoryItem> */
-final class HistoryItemArray extends \TypedArray\TypedArray
+use \AplazameSDK\DTOs\HistoryItem;
+use \TypedArray\TypedCollection;
+
+final class HistoryItemArray extends TypedCollection
 {
-    protected string $expected_type = \AplazameSDK\DTOs\HistoryItem::class;
+    protected HistoryItem $type;
 }

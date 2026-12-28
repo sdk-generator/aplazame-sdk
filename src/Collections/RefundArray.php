@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace AplazameSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\AplazameSDK\DTOs\Refund> */
-final class RefundArray extends \TypedArray\TypedArray
+use \AplazameSDK\DTOs\Refund;
+use \TypedArray\TypedCollection;
+
+final class RefundArray extends TypedCollection
 {
-    protected string $expected_type = \AplazameSDK\DTOs\Refund::class;
+    protected Refund $type;
 }

@@ -1,11 +1,12 @@
 <?php
-
 declare(strict_types=1);
 
 namespace AplazameSDK\Collections;
 
-/** @extends \TypedArray\TypedArray<\AplazameSDK\DTOs\Campaign> */
-final class CampaignArray extends \TypedArray\TypedArray
+use \AplazameSDK\DTOs\Campaign;
+use \TypedArray\TypedCollection;
+
+final class CampaignArray extends TypedCollection
 {
-    protected string $expected_type = \AplazameSDK\DTOs\Campaign::class;
+    protected Campaign $type;
 }

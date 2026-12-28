@@ -1,58 +1,37 @@
 <?php
-
 declare(strict_types=1);
 
 namespace AplazameSDK\DTOs;
 
-final class Customer extends \SDKGenerator\Runtime\DTO
+use \AplazameSDK\DTOs\Customer\Address;
+use \AplazameSDK\Enums\{CustomerGender, CustomerType};
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class Customer extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'email',
-    ];
+    public Address $address;
 
-    public \AplazameSDK\DTOs\Customer\AddressDTO $address;
-    /**
-     * Format: date
-     */
     public string $birthday;
-    /**
-     * Format: date-time
-     */
-    public string $date_joined;
-    public string $email;
-    public string $first_name;
-    /**
-     * 0 not known, 1 male, 2 female, 3 not applicable
-     */
-    public \AplazameSDK\Enums\GenderEnum $gender;
-    public string $id;
-    public string $language;
-    /**
-     * Format: date-time
-     */
-    public string $last_login;
-    public string $last_name;
-    public string $phone;
-    /**
-     * g guest, n new, e existing
-     */
-    public \AplazameSDK\Enums\Type\CustomerEnum $type;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'birthday' => is_string($value) ? $this->birthday = $value : parent::assignMember($name, $value),
-            'date_joined' => is_string($value) ? $this->date_joined = $value : parent::assignMember($name, $value),
-            'email' => is_string($value) ? $this->email = $value : parent::assignMember($name, $value),
-            'first_name' => is_string($value) ? $this->first_name = $value : parent::assignMember($name, $value),
-            'gender' => is_int($value) ? $this->gender = \AplazameSDK\Enums\GenderEnum::from($value) : parent::assignMember($name, $value),
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'language' => is_string($value) ? $this->language = $value : parent::assignMember($name, $value),
-            'last_login' => is_string($value) ? $this->last_login = $value : parent::assignMember($name, $value),
-            'last_name' => is_string($value) ? $this->last_name = $value : parent::assignMember($name, $value),
-            'phone' => is_string($value) ? $this->phone = $value : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = \AplazameSDK\Enums\Type\CustomerEnum::from($value) : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public string $date_joined;
+
+    #[Required]
+    public string $email;
+
+    public string $first_name;
+
+    public CustomerGender $gender;
+
+    public string $id;
+
+    public string $language;
+
+    public string $last_login;
+
+    public string $last_name;
+
+    public string $phone;
+
+    public CustomerType $type;
 }

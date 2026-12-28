@@ -1,46 +1,35 @@
 <?php
-
 declare(strict_types=1);
 
 namespace AplazameSDK\DTOs;
 
-final class HistoryItem extends \SDKGenerator\Runtime\DTO
+use \AplazameSDK\Enums\HistoryItemStatus;
+use \SDKRuntime\Attributes\Required;
+use \SDKRuntime\Models\DTO;
+
+final class HistoryItem extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'amount',
-        'currency',
-        'id',
-        'order_date',
-        'status',
-        'type',
-    ];
-
+    #[Required]
     public int $amount;
-    public \AplazameSDK\DTOs\Billing $billing;
-    public string $currency;
-    public ?int $due;
-    public string $id;
-    /**
-     * Date of the order
-     */
-    public string $order_date;
-    public \AplazameSDK\DTOs\Shipping $shipping;
-    public \AplazameSDK\Enums\Status\HistoryEnum $status;
-    public string $type;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount' => is_int($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'billing' => $value instanceof \stdClass ? $this->billing = new \AplazameSDK\DTOs\Billing($value) : parent::assignMember($name, $value),
-            'currency' => is_string($value) ? $this->currency = $value : parent::assignMember($name, $value),
-            'due' => $value === null || is_int($value) ? $this->due = $value : parent::assignMember($name, $value),
-            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
-            'order_date' => is_string($value) ? $this->order_date = $value : parent::assignMember($name, $value),
-            'shipping' => $value instanceof \stdClass ? $this->shipping = new \AplazameSDK\DTOs\Shipping($value) : parent::assignMember($name, $value),
-            'status' => is_string($value) ? $this->status = \AplazameSDK\Enums\Status\HistoryEnum::from($value) : parent::assignMember($name, $value),
-            'type' => is_string($value) ? $this->type = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    public Billing $billing;
+
+    #[Required]
+    public string $currency;
+
+    public ?int $due;
+
+    #[Required]
+    public string $id;
+
+    #[Required]
+    public string $order_date;
+
+    public Shipping $shipping;
+
+    #[Required]
+    public HistoryItemStatus $status;
+
+    #[Required]
+    public string $type;
 }
