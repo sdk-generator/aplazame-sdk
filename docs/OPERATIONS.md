@@ -2,7 +2,7 @@
 
 ## Enum imports
 
-For the Runtime 4 preview, import the enum declared on the field. Inline enum names include their parent. For example, [`ProductType`](../src/Enums/ProductType.php) is imported as follows.
+For the Runtime 4 preview, import the enum declared on the field. Identical choices for the same field can share a type across parents. For example, [`ProductType`](../src/Enums/ProductType.php) is imported as follows.
 
 ```php
 use \AplazameSDK\Enums\ProductType;

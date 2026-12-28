@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace AplazameSDK\Api;
+namespace AplazameSDK\Api\Checkout\ByCheckoutId;
 
 use \UnexpectedValueException;
 use \AplazameSDK\AplazameSDK;
@@ -10,7 +10,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 
-final class CheckoutStatusApi extends AplazameSDK
+final class StatusApi extends AplazameSDK
 {
     public static function getByCheckoutId(
         string $checkoutId,

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace AplazameSDK\Api;
+namespace AplazameSDK\Api\Orders\ByOrderId;
 
 use \UnexpectedValueException;
 use \AplazameSDK\AplazameSDK;
@@ -10,7 +10,7 @@ use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 
-final class OrdersRefundApi extends AplazameSDK
+final class RefundApi extends AplazameSDK
 {
     public static function getByOrderId(
         string $orderId,

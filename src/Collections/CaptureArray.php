@@ -6,7 +6,7 @@ namespace AplazameSDK\Collections;
 use \AplazameSDK\DTOs\Capture;
 use \TypedArray\TypedCollection;
 
-final class CaptureListResults extends TypedCollection
+final class CaptureArray extends TypedCollection
 {
     protected Capture $type;
 }

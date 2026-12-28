@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace AplazameSDK\DTOs;
 
-use \AplazameSDK\Collections\CampaignListResults;
+use \AplazameSDK\Collections\CampaignArray;
 use \SDKRuntime\Models\DTO;
 
 final class CampaignList extends DTO
@@ -12,5 +12,5 @@ final class CampaignList extends DTO
 
     public Paging $paging;
 
-    public CampaignListResults $results;
+    public CampaignArray $results;
 }

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace AplazameSDK\Api;
+namespace AplazameSDK\Api\Checkout;
 
 use \UnexpectedValueException;
 use \AplazameSDK\AplazameSDK;
@@ -9,7 +9,7 @@ use \AplazameSDK\DTOs\{Checkout, Error, OfflineCheckoutRequest};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
-final class CheckoutOfflineApi extends AplazameSDK
+final class OfflineApi extends AplazameSDK
 {
     public static function post(
         OfflineCheckoutRequest $body,

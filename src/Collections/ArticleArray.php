@@ -6,7 +6,7 @@ namespace AplazameSDK\Collections;
 use \AplazameSDK\DTOs\Article;
 use \TypedArray\TypedCollection;
 
-final class OrderArticles extends TypedCollection
+final class ArticleArray extends TypedCollection
 {
     protected Article $type;
 }

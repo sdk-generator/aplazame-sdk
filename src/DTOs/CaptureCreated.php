@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace AplazameSDK\DTOs;
 
-use \AplazameSDK\Collections\CaptureCreatedRefunds;
+use \AplazameSDK\Collections\RefundArray;
 use \SDKRuntime\Models\DTO;
 
 final class CaptureCreated extends DTO
@@ -16,7 +16,7 @@ final class CaptureCreated extends DTO
 
     public int $refunded_amount;
 
-    public CaptureCreatedRefunds $refunds;
+    public RefundArray $refunds;
 
     public int $remaining_amount;
 

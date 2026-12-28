@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace AplazameSDK\DTOs;
 
-use \AplazameSDK\Collections\OrderListResults;
+use \AplazameSDK\Collections\OrderList\Results;
 use \SDKRuntime\Models\DTO;
 
 final class OrderList extends DTO
@@ -12,5 +12,5 @@ final class OrderList extends DTO
 
     public Paging $paging;
 
-    public OrderListResults $results;
+    public Results $results;
 }

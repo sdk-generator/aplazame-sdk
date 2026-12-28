@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \AplazameSDK\AplazameSDK;
 use \AplazameSDK\Collections\ValueMap;
 use \AplazameSDK\DTOs\{Error, OrderEdit, OrderList, OrderPatch};
-use \AplazameSDK\Query\ListOrdersQuery;
+use \AplazameSDK\Query\Orders\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -15,7 +15,7 @@ use \SDKRuntime\Request\UriParams;
 final class OrdersApi extends AplazameSDK
 {
     public static function get(
-        ?ListOrdersQuery $query = null,
+        ?Get $query = null,
         ?Connector $connector = null,
     ): OrderList {
         /** @var OrderList $result */

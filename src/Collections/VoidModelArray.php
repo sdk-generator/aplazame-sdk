@@ -6,7 +6,7 @@ namespace AplazameSDK\Collections;
 use \AplazameSDK\DTOs\VoidModel;
 use \TypedArray\TypedCollection;
 
-final class VoidListResults extends TypedCollection
+final class VoidModelArray extends TypedCollection
 {
     protected VoidModel $type;
 }

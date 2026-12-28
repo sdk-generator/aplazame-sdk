@@ -3,12 +3,12 @@ declare(strict_types=1);
 
 namespace AplazameSDK\DTOs\Error;
 
-use \AplazameSDK\Collections\ErrorErrorFields;
+use \AplazameSDK\Collections\Error\Error\Fields;
 use \SDKRuntime\Models\DTO;
 
 final class Error extends DTO
 {
-    public ErrorErrorFields $fields;
+    public Fields $fields;
 
     public string $message;
 

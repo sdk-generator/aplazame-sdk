@@ -1,20 +1,20 @@
 <?php
 declare(strict_types=1);
 
-namespace AplazameSDK\Api;
+namespace AplazameSDK\Api\Me;
 
 use \UnexpectedValueException;
 use \AplazameSDK\AplazameSDK;
 use \AplazameSDK\DTOs\{Campaign, CampaignInput, CampaignList, CampaignPatch, Error};
-use \AplazameSDK\Query\ListCampaignsQuery;
+use \AplazameSDK\Query\Me\Campaigns\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 
-final class MeCampaignsApi extends AplazameSDK
+final class CampaignsApi extends AplazameSDK
 {
     public static function get(
-        ?ListCampaignsQuery $query = null,
+        ?Get $query = null,
         ?Connector $connector = null,
     ): CampaignList {
         /** @var CampaignList $result */

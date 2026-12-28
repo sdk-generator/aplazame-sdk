@@ -1,13 +1,13 @@
 <?php
 declare(strict_types=1);
 
-namespace AplazameSDK\Query;
+namespace AplazameSDK\Query\Orders;
 
 use \AplazameSDK\Enums\Orders\Get\QueryConfirmedIsnull;
 use \SDKRuntime\Attributes\Wire;
 use \SDKRuntime\Request\QueryParams;
 
-final class ListOrdersQuery extends QueryParams
+final class Get extends QueryParams
 {
     #[Wire('confirmed-isnull')]
     public QueryConfirmedIsnull $confirmedIsnull;

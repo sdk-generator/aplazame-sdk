@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 namespace AplazameSDK\DTOs;
 
-use \AplazameSDK\Collections\OrderArticles;
+use \AplazameSDK\Collections\ArticleArray;
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Models\DTO;
 
 final class Order extends DTO
 {
     #[Required]
-    public OrderArticles $articles;
+    public ArticleArray $articles;
 
     public int $cart_discount;
 

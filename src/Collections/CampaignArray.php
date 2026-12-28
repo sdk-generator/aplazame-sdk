@@ -6,7 +6,7 @@ namespace AplazameSDK\Collections;
 use \AplazameSDK\DTOs\Campaign;
 use \TypedArray\TypedCollection;
 
-final class CampaignListResults extends TypedCollection
+final class CampaignArray extends TypedCollection
 {
     protected Campaign $type;
 }

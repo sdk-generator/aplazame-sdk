@@ -1,47 +1,47 @@
 <?php
 declare(strict_types=1);
 
-namespace AplazameSDK\Api;
+namespace AplazameSDK\Api\Orders\ByOrderId;
 
 use \UnexpectedValueException;
 use \AplazameSDK\AplazameSDK;
-use \AplazameSDK\DTOs\{Amount, Capture, Error};
-use \AplazameSDK\Path\CaptureIdOrderIdPath;
+use \AplazameSDK\DTOs\{Amount, Error, VoidList};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
+use \SDKRuntime\Request\UriParams;
 
-final class OrdersCapturesRefundsApi extends AplazameSDK
+final class VoidModelApi extends AplazameSDK
 {
-    public static function getByOrderIdAndCaptureId(
-        CaptureIdOrderIdPath $path,
+    public static function getByOrderId(
+        string $orderId,
         ?Connector $connector = null,
-    ): Capture {
-        /** @var Capture $result */
+    ): VoidList {
+        /** @var VoidList $result */
         $result = self::call(
             method: Methods::GET,
-            uri: '/orders/{orderId}/captures/{captureId}/refunds',
-            path: $path,
+            uri: '/orders/{orderId}/void',
+            path: new UriParams(['orderId' => $orderId]),
             requirements: [
                 [
                     'privateKey' => [],
                 ],
             ],
-            responses: [200 => Capture::class, 400 => Error::class, 401 => null, 403 => null, 404 => null],
+            responses: [200 => VoidList::class, 400 => Error::class, 401 => null, 403 => null, 404 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;
     }
 
-    public static function postByOrderIdAndCaptureId(
-        CaptureIdOrderIdPath $path,
+    public static function postByOrderId(
+        string $orderId,
         Amount $body,
         ?Connector $connector = null,
-    ): Capture {
-        /** @var Capture $result */
+    ): VoidList {
+        /** @var VoidList $result */
         $result = self::call(
             method: Methods::POST,
-            uri: '/orders/{orderId}/captures/{captureId}/refunds',
-            path: $path,
+            uri: '/orders/{orderId}/void',
+            path: new UriParams(['orderId' => $orderId]),
             body: $body,
             contentType: 'application/json',
             requirements: [
@@ -49,7 +49,7 @@ final class OrdersCapturesRefundsApi extends AplazameSDK
                     'privateKey' => [],
                 ],
             ],
-            responses: [200 => Capture::class, 400 => Error::class, 401 => null, 403 => null, 404 => null],
+            responses: [200 => VoidList::class, 400 => Error::class, 401 => null, 403 => null, 404 => null],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

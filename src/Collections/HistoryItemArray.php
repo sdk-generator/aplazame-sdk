@@ -6,7 +6,7 @@ namespace AplazameSDK\Collections;
 use \AplazameSDK\DTOs\HistoryItem;
 use \TypedArray\TypedCollection;
 
-final class SendOrderHistoryBody extends TypedCollection
+final class HistoryItemArray extends TypedCollection
 {
     protected HistoryItem $type;
 }

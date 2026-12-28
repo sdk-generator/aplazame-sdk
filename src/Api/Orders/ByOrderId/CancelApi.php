@@ -1,28 +1,24 @@
 <?php
 declare(strict_types=1);
 
-namespace AplazameSDK\Api;
+namespace AplazameSDK\Api\Orders\ByOrderId;
 
 use \AplazameSDK\AplazameSDK;
-use \AplazameSDK\Collections\SendOrderHistoryBody;
 use \AplazameSDK\DTOs\Error;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
 
-final class OrdersHistoryApi extends AplazameSDK
+final class CancelApi extends AplazameSDK
 {
     public static function postByOrderId(
         string $orderId,
-        SendOrderHistoryBody $body,
         ?Connector $connector = null,
     ): void {
         self::call(
             method: Methods::POST,
-            uri: '/orders/{orderId}/history',
+            uri: '/orders/{orderId}/cancel',
             path: new UriParams(['orderId' => $orderId]),
-            body: $body,
-            contentType: 'application/json',
             requirements: [
                 [
                     'privateKey' => [],

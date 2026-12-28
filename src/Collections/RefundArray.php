@@ -6,7 +6,7 @@ namespace AplazameSDK\Collections;
 use \AplazameSDK\DTOs\Refund;
 use \TypedArray\TypedCollection;
 
-final class CaptureRefunds extends TypedCollection
+final class RefundArray extends TypedCollection
 {
     protected Refund $type;
 }
